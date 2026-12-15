@@ -6,7 +6,7 @@ const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || "msedge",
 });
 const url = process.env.URL || "http://127.0.0.1:4201";
-fs.mkdirSync("proof", { recursive: true });
+fs.mkdirSync("dist-review", { recursive: true });
 const report = {
   version: browser.version(),
   errors: [],
@@ -97,11 +97,23 @@ try {
   pass("Forward and reverse arrows, project tap and Escape");
   await p.locator("header button:last-child").tap();
   await p.waitForSelector("dialog[open]");
+  await p.getByRole("slider").fill("33");
+  assert.equal(
+    await p.getByRole("slider").getAttribute("aria-valuetext"),
+    "33%",
+  );
   await inspect(p, "program");
-  await p.screenshot({ path: "proof/program.png" });
+  await p.screenshot({ path: "dist-review/program.png" });
   assert.equal(await p.locator("article").count(), 6);
   await p.locator(".index button").nth(2).click();
   await wait(0.596);
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.waitForTimeout(350);
+  await wait(0.596);
+  await p.setViewportSize({ width: 1366, height: 768 });
+  await p.waitForTimeout(350);
+  await wait(0.596);
+  pass("Preserved position through portrait and landscape resize");
   await p.locator(".staff:visible").tap();
   await p.waitForSelector("dialog[open]");
   await p.locator(".return").click();
@@ -115,6 +127,11 @@ try {
   const poses = [0, 0.25, 0.36, 0.47, 0.596, 0.675, 0.747, 1];
   for (let [width, height] of [
     [320, 568],
+    [568, 320],
+    [667, 375],
+    [360, 640],
+    [720, 720],
+    [1024, 768],
     [390, 844],
     [844, 390],
     [768, 1024],
@@ -219,6 +236,6 @@ try {
   assert.equal(report.errors.length, 0, JSON.stringify(report.errors));
   assert.deepEqual(Object.values(report.axe).flat(), []);
 } finally {
-  fs.writeFileSync("proof/report.json", JSON.stringify(report, null, 2));
+  fs.writeFileSync("dist-review/report.json", JSON.stringify(report, null, 2));
   await browser.close();
 }

@@ -26,7 +26,7 @@ The [release preview](http://127.0.0.1:4201/) is local. The website is a static 
 - Move the pointer to shift the viewpoint and lights. Press the stage or hold Space with focus on the document to part the drapes, move the clock hands or disturb the strings. In the orchestra, sweep horizontally with sound enabled to play more notes.
 - Select a suspended shop sign or company credit for its program entry. The Program button also opens all information together. Tab cycles through the dialog. Escape closes it. The fan in the upper left returns to the beginning.
 - Escape during preparation abbreviates the reveal when the scene is ready. Repeat visits within the same tab skip the entrance. Reduced motion follows the system setting and can be changed in Program. It stops idle animation, skips camera smoothing and preserves traversal and explicit presses.
-- The score is opt-in. On the first activation, the browser decodes the piano samples. Headphones give the strongest stereo separation.
+- The score is opt-in. Adjust the playback level under Program → Volume. On the first activation, the browser decodes the piano samples. Headphones give the strongest stereo separation.
 - If a WebGL2 context cannot be created, or if the device loses it, the accessible program replaces the stage. Retry reloads the page.
 
 ## Structure
@@ -66,4 +66,4 @@ node tests/film.mjs
 
 The film tool records actual Edge output at 1920 × 1080, captures Web Audio through an additional recording destination and combines the tracks with FFmpeg. It needs disk space for intermediate files in proof. The recording is a review artifact and is never loaded into the site. The test utilities, including the FFmpeg helper, are development dependencies only. The delivered web build contains no encoder.
 
-See RESEARCH.md, proof/report.json and proof/speed.json. Accessibility automation samples specific page states. Browser emulation does not certify physical phone performance or screen-reader compatibility. Frame rate results reflect the measured computer, browser, viewport and power settings. This is a monoscopic real-time stage with stylized materials, simulated light, analytical folds and stereo audio. It has no physical ride, haptic or stereoscopic hardware integration.
+See RESEARCH.md, dist-review/report.json and proof/speed.json. Accessibility automation samples specific page states. Browser emulation does not certify physical phone performance or screen-reader compatibility. Frame rate results reflect the measured computer, browser, viewport and power settings. This is a monoscopic real-time stage with stylized materials, simulated light, analytical folds and stereo audio. It has no physical ride, haptic or stereoscopic hardware integration.

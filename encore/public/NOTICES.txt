@@ -1,7 +1,13 @@
+Encore
+Copyright © 2026 Md Faizan. All rights reserved for the original work.
+https://github.com/faizangit123/Encore-_Faizan/blob/main/LICENSE
+
+The third-party materials below remain under their respective licenses.
+
 The House Breathes, a score for Encore.
 The Salamander Grand Piano samples by Alexander Holm are licensed under Creative Commons Attribution 3.0.
 https://creativecommons.org/licenses/by/3.0/
-https://github.com/Tonejs/audio/tree/master/salamander
+https://github.com/Tonejs/audio/blob/master/salamander/README
 https://tonejs.github.io/audio/salamander/
 C2, C3, C4, C5, A2, A3, A4 and A5 MP3 samples distributed as supplied. Pitch, panning, gain and reverberation applied during playback.
 

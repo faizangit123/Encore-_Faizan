@@ -12,7 +12,15 @@ const harmony = [
 ];
 export async function score() {
   const c = new AudioContext();
-  await c.resume();
+  try {
+    await c.resume();
+    return await prepare(c);
+  } catch (error) {
+    await c.close();
+    throw error;
+  }
+}
+async function prepare(c) {
   const mix = c.createGain(),
     limiter = c.createDynamicsCompressor();
   const out = c.createGain(),
@@ -35,12 +43,12 @@ export async function score() {
   const buffers = await Promise.all(
     pitches.map(async (midi) => {
       let file = (midi % 12 ? "A" : "C") + (Math.floor(midi / 12) - 1);
-      return c.decodeAudioData(
-        await (await fetch("./piano/" + file + ".mp3")).arrayBuffer(),
-      );
+      const response = await fetch("./piano/" + file + ".mp3");
+      if (!response.ok) throw new Error("Could not load sample " + file);
+      return c.decodeAudioData(await response.arrayBuffer());
     }),
   );
-  let state = { p: 0, x: 0, active: true, beat: 0 };
+  let state = { p: 0, x: 0, active: false, beat: 0, volume: 0.7 };
   function note(key, at, vol, pan) {
     let k = pitches.reduce(
       (a, b, i) => (Math.abs(key - b) < Math.abs(key - pitches[a]) ? i : a),
@@ -106,25 +114,22 @@ export async function score() {
   gust.connect(low).connect(wind).connect(spatial).connect(mix);
   gust.start();
   const timer = setInterval(schedule, 73);
+  function sync() {
+    const audible = state.active && !document.hidden;
+    mix.gain.setTargetAtTime(audible ? state.volume : 0, c.currentTime, 0.06);
+  }
   function play(on) {
     state.active = on;
-    c.resume();
-    mix.gain.setTargetAtTime(
-      on && !document.hidden ? 0.68 : 0,
-      c.currentTime,
-      0.13,
-    );
+    if (on) c.resume();
+    sync();
   }
-  document.addEventListener("visibilitychange", () => {
-    mix.gain.setTargetAtTime(
-      document.hidden || !state.active ? 0 : 0.68,
-      c.currentTime,
-      0.07,
-    );
-  });
-  play(true);
+  document.addEventListener("visibilitychange", sync);
   return {
     play,
+    volume(v) {
+      state.volume = v;
+      sync();
+    },
     update(p, x, speed, hold) {
       state.p = p;
       state.x = x;
@@ -155,6 +160,7 @@ export async function score() {
     },
     dispose() {
       clearInterval(timer);
+      document.removeEventListener("visibilitychange", sync);
       c.close();
     },
   };
