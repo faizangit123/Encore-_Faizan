@@ -2,7 +2,9 @@
 
 **An interactive theater by [Md Faizan](https://github.com/faizangit123)**
 
-![Encore’s opening scene with a gold title woven into red stage curtains](encore/proof/desktop0.jpg)
+**[Open Encore live ↗](https://encorefaizan.vercel.app/)** · [Developer profile](https://github.com/faizangit123)
+
+[![Encore’s opening scene with a gold title woven into red stage curtains](encore/proof/desktop0.jpg)](https://encorefaizan.vercel.app/)
 
 Scroll down the aisle, part the curtains and follow the folding street into an organ chamber. When the camera turns back, you can see the auditorium from the stage.
 
