@@ -71,10 +71,12 @@ function Biography({ section, open }) {
         </button>
       ) : (
         <small>
+          <span className="credit">© 2026 Md Faizan · All rights reserved</span>
           Piano samples by Alexander Holm ·{" "}
           <a href="https://github.com/Tonejs/audio/tree/master/salamander">
             Salamander
           </a>{" "}
+          · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>{" "}
           · <a href="./NOTICES.txt">Credits & licenses</a>
         </small>
       )}
@@ -90,9 +92,11 @@ function cue(el, i, p, t, x, y, still) {
   el.inert = z > 0.54;
   if (el.hidden) return;
   let narrow = innerWidth < 740 || innerHeight > innerWidth;
+  const compact = innerHeight < 480;
   let lean = still ? 0 : Math.sin(t * 0.95 + i) * 1.47 + x * 3;
   let left = narrow ? 50 : [24, 74, 31, 50, 51, 50][i];
   let top = (narrow ? [64, 66, 60, 42, 37, 42] : [47, 48, 45, 47, 32, 43])[i];
+  if (compact && !work) top = 46;
   let shift = work ? -z * 105 : 0;
   el.style.transform =
     "translate3d(" +
@@ -134,6 +138,7 @@ function App() {
     [part, setPart] = useState(-1),
     [error, setError] = useState(false),
     [audio, setAudio] = useState("off"),
+    [volume, setVolume] = useState(70),
     [reduced, setReduced] = useState(motion.matches),
     [atEnd, end] = useState(false);
   const stage = useRef({
@@ -171,12 +176,18 @@ function App() {
     if (!music.current) {
       setAudio("loading");
       try {
-        music.current = await score();
+        const track = await score();
+        if (state.lost) {
+          track.dispose();
+          return;
+        }
+        music.current = track;
       } catch {
         setAudio("retry");
         return;
       }
     }
+    music.current.volume(volume / 100);
     music.current.play(audio !== "on");
     setAudio(audio === "on" ? "off" : "on");
   }
@@ -256,6 +267,9 @@ function App() {
     };
     const fail = () => {
       state.lost = true;
+      music.current?.dispose();
+      music.current = null;
+      panel.current?.close();
       reveal();
       setError(true);
     };
@@ -264,7 +278,20 @@ function App() {
     };
     move();
     window.addEventListener("scroll", move, { passive: true });
-    window.addEventListener("resize", move);
+    // Mobile browser chrome and orientation changes modify the scroll range.
+    // Preserve the route position when the viewport changes.
+    let lastWidth = innerWidth,
+      lastHeight = innerHeight;
+    window.addEventListener("resize", () => {
+      if (
+        state.lost ||
+        (lastWidth === innerWidth && lastHeight === innerHeight)
+      )
+        return;
+      lastWidth = innerWidth;
+      lastHeight = innerHeight;
+      scrollTo(0, state.progress * maxScroll());
+    });
     motion.addEventListener("change", (e) => setMotion(e.matches));
     window.onpointermove = (e) => {
       state.x = 2 * clamp(e.clientX / innerWidth) - 1;
@@ -350,7 +377,17 @@ function App() {
           <img src="./mark.svg" alt="" />
           <span>Md Faizan</span>
         </button>
-        <button onClick={play} className="sound" aria-pressed={audio === "on"}>
+        <button
+          onClick={play}
+          className="sound"
+          aria-pressed={audio === "on"}
+          aria-busy={audio === "loading"}
+          title={
+            audio === "retry"
+              ? "Could not load the piano. Try again"
+              : "Toggle piano score"
+          }
+        >
           <i aria-hidden="true">
             {[2, 6, 1, 4, 3].map((n) => (
               <b key={n} style={{ "--n": n }} />
@@ -476,14 +513,32 @@ function App() {
                 </button>
               ))}
             </nav>
-            <label>
-              <input
-                type="checkbox"
-                checked={reduced}
-                onChange={(e) => setMotion(e.target.checked)}
-              />{" "}
-              Reduce motion
-            </label>
+            <div className="preferences">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={reduced}
+                  onChange={(e) => setMotion(e.target.checked)}
+                />{" "}
+                Reduce motion
+              </label>
+              <label className="level">
+                Volume
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={volume}
+                  aria-valuetext={volume + "%"}
+                  onChange={(e) => {
+                    const v = e.target.valueAsNumber;
+                    setVolume(v);
+                    music.current?.volume(v / 100);
+                  }}
+                />
+                <span>{volume}%</span>
+              </label>
+            </div>
             <p>
               Scroll or swipe through the house. Use ← and → to visit each stop.
               Hold the scene or the space bar to pull the curtain, wind the

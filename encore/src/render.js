@@ -180,8 +180,8 @@ export async function render(canvas, state) {
     slow = 0,
     fast = 0;
   function size() {
-    w = innerWidth;
-    h = innerHeight;
+    w = canvas.clientWidth || innerWidth;
+    h = canvas.clientHeight || innerHeight;
     cam.aspect = w / h;
     let ratio = Math.min(devicePixelRatio * 1.15, Math.sqrt(limit / w / h), 2);
     gl.setPixelRatio(ratio);
@@ -237,7 +237,8 @@ export async function render(canvas, state) {
     if (document.hidden) return;
     let dt = Math.min(0.066, Math.max(0, (now - prev) / 1000));
     prev = now;
-    const still = state.reduce || state.frozen;
+    if (state.frozen) { lastKey = ""; return; }
+    const still = state.reduce;
     const key = [w, h, state.progress, state.press, !!act].join("/");
     if (still && key === lastKey) return;
     lastKey = still ? key : "";
