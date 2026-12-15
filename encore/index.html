@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Encore · Md Faizan</title>
+    <meta
+      name="description"
+      content="Step through a kinetic theater, its my portfolio, full stack developer."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <style>
+      body {
+        margin: 0;
+        background: #0d0505;
+      }
+      #lobby {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        color: #ffe4b2;
+        text-align: center;
+        background: #130304;
+        z-index: 10;
+        transition: clip-path 1.35s cubic-bezier(0.8, 0.01, 0.11, 1);
+        clip-path: polygon(
+          0 0,
+          50% 0,
+          50% 100%,
+          50% 100%,
+          50% 0,
+          100% 0,
+          100% 100%,
+          0 100%
+        );
+      }
+      #lobby i {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        background: repeating-linear-gradient(
+          92deg,
+          #150105,
+          #4b040d 3.3%,
+          #1a0106 6%,
+          #6b0b19 9%,
+          #200207 13%
+        );
+        box-shadow: inset 0 0 14vw 6vw #0b0002;
+        z-index: -1;
+      }
+      #lobby i:nth-child(2) {
+        right: 0;
+        transform: scaleX(-1);
+      }
+      #lobby.done {
+        clip-path: polygon(
+          0 0,
+          0 0,
+          0 100%,
+          100% 100%,
+          100% 0,
+          100% 0,
+          100% 100%,
+          0 100%
+        );
+        pointer-events: none;
+      }
+      #lobby svg {
+        width: 140px;
+        justify-self: center;
+      }
+      #lobby b {
+        font: 12px monospace;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin: 23px 0;
+      }
+      #lobby span {
+        font: italic 33px Georgia;
+      }
+      #lobby.quick.done {
+        display: none;
+      }
+      #lobby.quick {
+        transition: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="lobby" role="status">
+      <i></i><i></i
+      ><svg
+        viewBox="0 0 240 140"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <g id="plumes"></g>
+        <path d="M80 132H160M92 138H148" /></svg
+      ><span>01</span><b>Calling the house</b>
+    </div>
+    <script>
+      for (let i = -10; i <= 10; i++) {
+        plumes.innerHTML +=
+          '<path opacity=".14" transform="rotate(' +
+          i * 7 +
+          ' 120 130)" d="M120 130Q104 20 120 10Q136 20 120 130L120 38Z"/>';
+      }
+    </script>
+    <div id="root"></div>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>

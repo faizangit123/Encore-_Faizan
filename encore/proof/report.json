@@ -1,0 +1,50 @@
+{
+  "version": "159.0.4402.55",
+  "errors": [],
+  "checks": [
+    "Reduced motion skips reveal and piano waits for activation",
+    "Eight piano samples loaded and decoded. On and off controls worked.",
+    "Press changes curtain and release restores reduced-motion frame",
+    "Forward and reverse arrows, project tap and Escape",
+    "Program, all six articles, role details, finale links and replay",
+    "Emulated mobile swipe, animated reverse travel and repeat visit",
+    "No WebGL context shows the full program"
+  ],
+  "axe": {
+    "house": [],
+    "program": [],
+    "fallback": []
+  },
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "checked": 8
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "checked": 8
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "checked": 8
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "checked": 8
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "checked": 8
+    },
+    {
+      "width": 2560,
+      "height": 1080,
+      "checked": 8
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "browser": "159.0.4402.55",
+  "viewport": "1536x864",
+  "runs": [
+    {
+      "p": 0,
+      "frames": 354,
+      "meanFPS": 110.6,
+      "p95FrameMs": 16.6,
+      "buffer": [
+        1766,
+        993
+      ]
+    },
+    {
+      "p": 0.36,
+      "frames": 384,
+      "meanFPS": 120,
+      "p95FrameMs": 8.5,
+      "buffer": [
+        1766,
+        993
+      ]
+    },
+    {
+      "p": 0.61,
+      "frames": 307,
+      "meanFPS": 95.9,
+      "p95FrameMs": 16.7,
+      "buffer": [
+        1766,
+        993
+      ]
+    },
+    {
+      "p": 1,
+      "frames": 316,
+      "meanFPS": 98.5,
+      "p95FrameMs": 16.7,
+      "buffer": [
+        1766,
+        993
+      ]
+    }
+  ],
+  "openingMs": 1614,
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "traverse": {
+    "frames": 821,
+    "seconds": 8.608099999999999,
+    "meanFPS": 95.4,
+    "p95FrameMs": 16.7,
+    "distinctPositions": 814,
+    "from": 1,
+    "to": 0.0003
+  }
+}
